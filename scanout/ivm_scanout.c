@@ -1,5 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 
+/* -std=c11 hides pread and ftruncate unless this is set before any header. */
+#define _POSIX_C_SOURCE 200809L
+
 #include "ivm_scanout.h"
 
 #include <stdatomic.h>
