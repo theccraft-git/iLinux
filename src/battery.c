@@ -164,7 +164,7 @@ int ilinux_battery(const char* socket_path, const char* supply, const char* stat
             }
         }
         /* ikernel waits two seconds for the first record, so hunt the socket until one lands. */
-        if (sent.magic != IDBT_MAGIC) usleep(50000);
+        if (sent.magic != IDBT_MAGIC) ilinux_pause_us(50000);
         else sleep(1);
     }
 #endif

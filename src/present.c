@@ -72,7 +72,7 @@ int ilinux_present(const char* scanout_path, const char* fb_path) {
         IvmFrameInfo info;
         uint32_t y, y1, width_bytes, row;
         if (!ivm_scanout_poll_frame(scanout, &seen, &info)) {
-            usleep(1000);
+            ilinux_pause_us(1000);
             continue;
         }
         if (info.width == 0 || info.height == 0 || info.stride < info.width * 4u) continue;
